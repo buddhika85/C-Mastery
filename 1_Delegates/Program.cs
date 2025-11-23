@@ -3,5 +3,7 @@ using static System.Console;
 
 
 WriteLine("1 Delegates");
-new DemoDelegates().Run();
+//new DemoDelegates().Run();
+
+new DiscountDemo();
 
