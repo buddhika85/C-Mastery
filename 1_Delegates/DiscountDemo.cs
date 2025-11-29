@@ -11,7 +11,21 @@ public class DiscountDemo
         myConsole = new MyConsole();
         discountService = new DiscountService();
         myConsole.WriteFullLine("DISCOUNT Demo - Delegates in C#");
-        RunMenu();
+        //RunMenu();
+        RunSimpleDemo();
+        
+    }
+
+    private void RunSimpleDemo()
+    {
+        DiscountMethod? discountMethodDelegate = null;                          // delegate instance
+        discountMethodDelegate = discountService.ApplySeasonalDiscount;         // ApplySeasonalDiscount added              
+
+        discountMethodDelegate += discountService.ApplyBlackFridayDiscount;     // chaining ApplySeasonalDiscount + ApplyBlackFridayDiscount
+        discountMethodDelegate -= discountService.ApplySeasonalDiscount;        // removing ApplySeasonalDiscount
+
+        if (discountMethodDelegate is not null)
+            myConsole.WriteFullLine($"{discountMethodDelegate(100)}");          // calling - will call only ApplyBlackFridayDiscount method with 50
     }
 
     private void RunMenu()
