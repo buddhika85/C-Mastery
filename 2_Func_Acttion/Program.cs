@@ -7,3 +7,7 @@ Console.WriteLine("Func and Action usage");
 
 
 new TemparatureConvertor().Run();
+
+// new DiscountDemo().Run();
+
+new DiscountDemo().RunWithLinq();
